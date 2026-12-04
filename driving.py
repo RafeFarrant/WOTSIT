@@ -157,25 +157,33 @@ class Micromouse:
         self.turn(speed, 1, target_ticks)
 
     # Initialise a function to drive forward 160mm      
-    def forward_16(self, speed, c=0.2, timeout_ms=5000):
+    def forward_16(self, speed, kp=0.8, ki=1.0, c=0.2, timeout_ms=5000):
         
         self.reset_encs()
-        start = ticks_ms()    
+        start = ticks_ms() 
+        last = start
         target_ticks = 160 / MM_PER_TICK
+        
             
         while True:
             l = self.l_motor.enc_count
             r = self.r_motor.enc_count
-        
-            correction = c * (l - r)
+            now = ticks_ms()
+            dt = ticks_diff(now, last) / 1000
+            last = now
+            
+            error = c * (l - r)
+            self.integral = max(-15, min(15, self.integral + error * dt))
+            correction = kp * error + ki * self.integral
             
             if (l + r) / 2 >= target_ticks:
                 break
-            if ticks_diff(ticks_ms(), start) > timeout_ms:
+            if ticks_diff(now, start) > timeout_ms:
                 break
             
             self.l_motor.forward(speed - correction)
             self.r_motor.forward(speed + correction)
+            sleep(0.01)
             
         self.stop_both()
 
