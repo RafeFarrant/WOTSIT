@@ -20,10 +20,10 @@ IO_TIMEOUT_S = 0.5 # time allowed for if no response leads to error
 
 NOTHING_SEEN_MM = 8190 # error read from the tof sensors when nothing is in range
 # work these all out 
-FRONT_NO_WALL_MM = 150
-SIDE_NO_WALL_MM = 75
+FRONT_NO_WALL_MM = 90
+SIDE_NO_WALL_MM = 50
 ANGLE = 45
-TARGET_SIDE_MM = 60
+TARGET_SIDE_MM = 30
 
 
 DIAG = math.cos(math.radians(ANGLE)) # find cos(45)
